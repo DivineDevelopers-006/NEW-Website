@@ -16,6 +16,9 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <script src="script.js"></script>
+
 </head>
 
 <body>
@@ -41,10 +44,10 @@
 
         <li><a href="#projects">Projects</a></li>
         <li><a href="#approach">Our Approach</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
 
-      <a href="#contact" class="nav-cta">
+      <a href="contact.html" class="nav-cta">
         Let's Talk <i class="fa-solid fa-arrow-right"></i>
       </a>
 
@@ -76,7 +79,7 @@
 
         <div class="hero-buttons">
 
-          <a href="#contact" class="btn btn-primary">
+          <a href="contact.html" class="btn btn-primary">
             Start your upgrade
             <i class="fa-solid fa-arrow-right"></i>
           </a>
@@ -224,208 +227,209 @@
 
 
 
-<!-- ABOUT / APPROACH -->
-<section class="approach section-padding" id="approach">
+    <!-- ABOUT / APPROACH -->
+    <section class="approach section-padding" id="approach">
 
-  <div class="container">
+      <div class="container">
 
-    <!-- APPROACH PROCESS -->
-    <div class="approach-process">
+        <!-- APPROACH PROCESS -->
+        <div class="approach-process">
 
-      <div class="approach-heading">
-        <div class="small-heading">OUR APPROACH</div>
-        <h2>Our <span>Approach</span></h2>
-        <p>A simple, focused workflow that turns ideas into impactful digital products.</p>
+          <div class="approach-heading">
+            <div class="small-heading">OUR APPROACH</div>
+            <h2>Our <span>Approach</span></h2>
+            <p>A simple, focused workflow that turns ideas into impactful digital products.</p>
+          </div>
+
+          <div class="process-grid">
+
+            <div class="process-item">
+              <div class="process-icon">
+                <span>01</span>
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <div class="process-card">
+                <h3>Discover</h3>
+                <p>Understanding your vision and defining the project direction.</p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <div class="process-icon">
+                <span>02</span>
+                <i class="fa-solid fa-pen-ruler"></i>
+              </div>
+              <div class="process-card">
+                <h3>Design</h3>
+                <p>Creating intuitive and engaging user experiences.</p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <div class="process-icon">
+                <span>03</span>
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div class="process-card">
+                <h3>Develop</h3>
+                <p>Building scalable solutions with modern technology.</p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <div class="process-icon">
+                <span>04</span>
+                <i class="fa-solid fa-rocket"></i>
+              </div>
+              <div class="process-card">
+                <h3>Launch</h3>
+                <p>Deploying your product with performance and reliability.</p>
+              </div>
+            </div>
+
+            <div class="process-item">
+              <div class="process-icon">
+                <span>05</span>
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <div class="process-card">
+                <h3>Grow</h3>
+                <p>Improving and scaling with insights and analytics.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ABOUT CONTENT -->
+        <div class="approach-grid">
+
+          <div class="approach-content">
+
+            <div class="eyebrow">
+              <span></span>
+              ABOUT DIVINE DEVS
+            </div>
+
+            <h2>Our <span>Approach</span></h2>
+
+            <h3>A simple process. Powerful results.</h3>
+
+            <ul class="approach-list">
+              <li><i class="fa-solid fa-check"></i> Understand your vision</li>
+              <li><i class="fa-solid fa-check"></i> Plan and strategize</li>
+              <li><i class="fa-solid fa-check"></i> Build and deliver</li>
+              <li><i class="fa-solid fa-check"></i> Support for growth</li>
+            </ul>
+
+            <a href="#about" class="btn btn-primary">
+              Learn More
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </div>
+
+          <div class="approach-image">
+            <img
+              src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
+              alt="Professional modern office workspace">
+          </div>
+
+        </div>
+
       </div>
+    </section>
 
-      <div class="process-grid">
+    <!-- ABOUT DETAILS CSS -->
+    <style>
+    /* STATS */
 
-        <div class="process-item">
-          <div class="process-icon">
-            <span>01</span>
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </div>
-          <div class="process-card">
-            <h3>Discover</h3>
-            <p>Understanding your vision and defining the project direction.</p>
-          </div>
-        </div>
 
-        <div class="process-item">
-          <div class="process-icon">
-            <span>02</span>
-            <i class="fa-solid fa-pen-ruler"></i>
-          </div>
-          <div class="process-card">
-            <h3>Design</h3>
-            <p>Creating intuitive and engaging user experiences.</p>
-          </div>
-        </div>
+    /* ABOUT DETAILS */
 
-        <div class="process-item">
-          <div class="process-icon">
-            <span>03</span>
-            <i class="fa-solid fa-code"></i>
-          </div>
-          <div class="process-card">
-            <h3>Develop</h3>
-            <p>Building scalable solutions with modern technology.</p>
-          </div>
-        </div>
+    .about-extra {
+      padding: 60px 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
 
-        <div class="process-item">
-          <div class="process-icon">
-            <span>04</span>
-            <i class="fa-solid fa-rocket"></i>
-          </div>
-          <div class="process-card">
-            <h3>Launch</h3>
-            <p>Deploying your product with performance and reliability.</p>
-          </div>
-        </div>
+    .about-extra-content {
+      max-width: 750px;
+      width: 100%;
+      margin: 0 auto;
+    }
 
-        <div class="process-item">
-          <div class="process-icon">
-            <span>05</span>
-            <i class="fa-solid fa-chart-line"></i>
-          </div>
-          <div class="process-card">
-            <h3>Grow</h3>
-            <p>Improving and scaling with insights and analytics.</p>
-          </div>
-        </div>
+    .small-heading {
+      display: block;
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .about-extra-content h2 {
+      font-size: 38px;
+      line-height: 1.2;
+      margin: 15px 0;
+      color: var(--black);
+    }
+
+    .about-extra-content h2 span {
+      color: var(--orange);
+    }
+
+    .about-extra-content p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--dark-brown);
+      margin: 0 auto;
+      max-width: 650px;
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 768px) {
+      .about-extra {
+        padding: 40px 20px;
+      }
+
+      .about-extra-content h2 {
+        font-size: 30px;
+      }
+
+      .about-extra-content p {
+        font-size: 14px;
+      }
+    }
+
+    </style>
+
+    <!-- ABOUT DETAILS -->
+    <section class="about-extra container" id="about">
+      <div class="about-extra-content">
+
+        <span class="small-heading">
+          IDEAS. INNOVATION. IMPLEMENTATION.
+        </span>
+
+        <h2>
+          Turning your vision into
+          <span>digital reality.</span>
+        </h2>
+
+        <p>
+          At Divine Devs, we combine creativity, technology and
+          strategy to create digital solutions that help businesses
+          establish their identity and grow.
+        </p>
 
       </div>
-    </div>
-
-    <!-- ABOUT CONTENT -->
-    <div class="approach-grid">
-
-      <div class="approach-content">
-
-        <div class="eyebrow">
-          <span></span>
-          ABOUT DIVINE DEVS
-        </div>
-
-        <h2>Our <span>Approach</span></h2>
-
-        <h3>A simple process. Powerful results.</h3>
-
-        <ul class="approach-list">
-          <li><i class="fa-solid fa-check"></i> Understand your vision</li>
-          <li><i class="fa-solid fa-check"></i> Plan and strategize</li>
-          <li><i class="fa-solid fa-check"></i> Build and deliver</li>
-          <li><i class="fa-solid fa-check"></i> Support for growth</li>
-        </ul>
-
-        <a href="#about" class="btn btn-primary">
-          Learn More
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-
-      </div>
-
-      <div class="approach-image">
-        <img
-          src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85"
-          alt="Professional modern office workspace">
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<style>
-/* STATS */
-
-
-/* ABOUT DETAILS */
-
-.about-extra {
-  padding: 60px 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.about-extra-content {
-  max-width: 750px;
-  width: 100%;
-  margin: 0 auto;
-}
-
-.small-heading {
-  display: block;
-  color: var(--orange);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.about-extra-content h2 {
-  font-size: 38px;
-  line-height: 1.2;
-  margin: 15px 0;
-  color: var(--black);
-}
-
-.about-extra-content h2 span {
-  color: var(--orange);
-}
-
-.about-extra-content p {
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--dark-brown);
-  margin: 0 auto;
-  max-width: 650px;
-}
-
-
-/* RESPONSIVE */
-
-@media (max-width: 768px) {
-  .about-extra {
-    padding: 40px 20px;
-  }
-
-  .about-extra-content h2 {
-    font-size: 30px;
-  }
-
-  .about-extra-content p {
-    font-size: 14px;
-  }
-}
-
-</style>
-
-<!-- ABOUT DETAILS -->
-<section class="about-extra container" id="about">
-  <div class="about-extra-content">
-
-    <span class="small-heading">
-      IDEAS. INNOVATION. IMPLEMENTATION.
-    </span>
-
-    <h2>
-      Turning your vision into
-      <span>digital reality.</span>
-    </h2>
-
-    <p>
-      At Divine Devs, we combine creativity, technology and
-      strategy to create digital solutions that help businesses
-      establish their identity and grow.
-    </p>
-
-  </div>
-</section>
- 
+    </section>
+    
     <!-- STATISTICS -->
     <section class="stats-section container">
 
@@ -484,7 +488,7 @@
           <i class="fa-solid fa-layer-group"></i>
           <h3>Our Projects</h3>
           <p>Project showcases will be added here.</p>
-          <a href="#contact" class="text-link">Discuss your project <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="Portfolio.html" class="text-link">Discuss your project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
 
       </div>
@@ -492,26 +496,28 @@
 
 
     <!-- CTA -->
-    <section class="cta-section container">
+<section class="cta-section container">
 
-      <div class="rocket-icon">
-        <i class="fa-solid fa-rocket"></i>
-      </div>
+  <div class="rocket-icon">
+    <i class="fa-solid fa-rocket"></i>
+  </div>
 
-      <div class="cta-content">
-        <p>Ready to start?</p>
+  <div class="cta-content">
+    <p class="cta-label">Ready to start?</p>
 
-        <h2>Have a Big Idea? Let's Build It Together!</h2>
+    <h2>Have a Big Idea? Let's Build It Together!</h2>
 
-        <p>Get in touch with us today and turn your ideas into reality.</p>
-      </div>
+    <p class="cta-description">
+      Get in touch with us today and turn your ideas into reality.
+    </p>
+  </div>
 
-      <a href="#contact" class="btn btn-light">
-        Contact Us
-        <i class="fa-solid fa-arrow-right"></i>
-      </a>
+  <a href="contact.html" class="btn btn-light">
+    Contact Us
+    <i class="fa-solid fa-arrow-right"></i>
+  </a>
 
-    </section>
+</section>
 
   </main>
 
@@ -592,8 +598,6 @@
     </div>
 
   </footer>
-
-  <script src="script.js"></script>
 
 </body>
 </html>
