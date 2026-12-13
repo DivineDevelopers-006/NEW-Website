@@ -1,10 +1,24 @@
+/* ==============================
+   DIVINE DEVS - SHARED SCRIPT
+   Used by every page. Each part checks that its
+   elements exist, so it is safe on all pages.
+================================ */
 
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-/* DIVINE DEVS - RESPONSIVE NAVIGATION */
+// Tells the CSS that JavaScript is working (scroll animations depend on it)
+document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
+  initNavigation();     // all pages
+  initScrollReveal();   // services, contact
+  initBackToTop();      // contact
+  initPortfolioFilter();// portfolio
+  initContactForm();    // contact
+});
+
+
+/* ---------- NAVIGATION (all pages) ---------- */
+
+function initNavigation() {
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   const header = document.querySelector(".header");
@@ -82,50 +96,143 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("scroll", updateHeaderOnScroll, {
     passive: true
   });
-});
+}
 
-// Close menu when clicking a navigation link
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("show");
 
-    const icon = menuToggle.querySelector("i");
-    icon.classList.remove("fa-xmark");
-    icon.classList.add("fa-bars");
-  });
-});
+/* ---------- SCROLL REVEAL ---------- */
 
-// Highlight active navigation link
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    document.querySelectorAll(".nav-links a").forEach(item => {
-      item.classList.remove("active");
-    });
+function initScrollReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!items.length) return;
 
-    link.classList.add("active");
-  });
-});
-
-// Navbar scroll detection
-
-const header = document.querySelector(".header");
-
-window.addEventListener("scroll", () => {
-  if (window.scrollY > 50) {
-    header.classList.add("scrolled");
-  } else {
-    header.classList.remove("scrolled");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("in"));
+    return;
   }
-});
 
-
-document.querySelectorAll('.mobile-nav-item').forEach(item => {
-    item.addEventListener('click', function () {
-
-        document.querySelectorAll('.mobile-nav-item')
-            .forEach(nav => nav.classList.remove('active'));
-
-        this.classList.add('active');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
+      }
     });
-});
+  }, { threshold: 0.12 });
 
+  items.forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 90 + "ms";
+    observer.observe(el);
+  });
+}
+
+
+/* ---------- BACK TO TOP BUTTON ---------- */
+
+function initBackToTop() {
+  const toTop = document.getElementById("toTop");
+  if (!toTop) return;
+
+  window.addEventListener("scroll", () => {
+    toTop.classList.toggle("show", window.scrollY > 400);
+  }, { passive: true });
+
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+
+/* ---------- PORTFOLIO FILTER ---------- */
+
+function initPortfolioFilter() {
+  const buttons = document.querySelectorAll(".filter-btn");
+  const cards = document.querySelectorAll(".project-card[data-category]");
+  const emptyMessage = document.getElementById("noResults");
+  if (!buttons.length) return;
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      let visibleCount = 0;
+
+      // Show or hide each card based on its data-category
+      cards.forEach((card) => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("hide", !match);
+
+        if (match) {
+          visibleCount++;
+
+          // Restart the fade-in animation
+          card.style.animation = "none";
+          card.offsetHeight; // force reflow
+          card.style.animation = "";
+        }
+      });
+
+      // Highlight the clicked button
+      buttons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      // Show message if nothing matches
+      if (emptyMessage) {
+        emptyMessage.classList.toggle("show", visibleCount === 0);
+      }
+    });
+  });
+}
+
+
+/* ---------- CONTACT FORM ---------- */
+
+function initContactForm() {
+  const form = document.getElementById("contactForm");
+  if (!form) return;
+
+  // Earliest allowed start date is today
+  const dateInput = document.getElementById("startDate");
+  if (dateInput) {
+    const d = new Date();
+    dateInput.min =
+      d.getFullYear() + "-" +
+      String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+
+  const btn = document.getElementById("submitBtn");
+  const btnText = btn.querySelector(".btn-text");
+  const errorBox = document.getElementById("formError");
+  const success = document.getElementById("formSuccess");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    errorBox.hidden = true;
+    btn.disabled = true;
+    btn.classList.add("sending");
+    btnText.textContent = "Sending...";
+
+    fetch(form.action, {
+      method: "POST",
+      body: new FormData(form),
+      headers: { Accept: "application/json" }
+    })
+      .then((response) => {
+        if (!response.ok) { throw new Error("Request failed"); }
+        form.reset();
+        form.hidden = true;
+        success.hidden = false;
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (typeof gtag === "function") { gtag("event", "contact_form_submit"); }
+      })
+      .catch(() => {
+        errorBox.hidden = false;
+      })
+      .then(() => {
+        btn.disabled = false;
+        btn.classList.remove("sending");
+        btnText.textContent = "Send Message";
+      });
+  });
+}
