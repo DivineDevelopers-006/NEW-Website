@@ -2334,6 +2334,150 @@ footer {
     height: 190px;
   }
 }
+
+/* =====================================
+   NAVBAR POSITION
+   Desktop (above 850px): glass navbar stays at the TOP.
+   Phone & tablet (850px and below): glass navigation bar at the BOTTOM.
+   Keep this block at the VERY END of the stylesheet.
+===================================== */
+
+/* icons are only used in the bottom bar */
+.nav-links a > i { display: none; }
+
+@media (max-width: 850px) {
+
+  /* make room so the footer is not hidden behind the bar
+     (padding sits on the black strip so there is no white gap under it) */
+  .copyright {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .header,
+  .header.scrolled {
+    top: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 0 max(4%, env(safe-area-inset-left, 0px)) 0 max(4%, env(safe-area-inset-right, 0px));
+  }
+
+  .navbar,
+  .header.scrolled .navbar {
+    width: min(560px, 100%);
+    margin-inline: auto;
+    min-height: 0;
+    padding: 8px;
+    gap: 0;
+    border-radius: 28px;
+    overflow: hidden;
+
+    /* liquid glass */
+    background:
+      linear-gradient(135deg,
+        rgba(255,255,255,0.26),
+        rgba(255,255,255,0.05) 45%,
+        rgba(255,255,255,0.14)),
+      rgba(33, 21, 14, 0.58);
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid rgba(255,255,255,0.32);
+    box-shadow:
+      0 14px 40px rgba(0,0,0,0.28),
+      0 2px 8px rgba(0,0,0,0.12),
+      inset 0 1.5px 1px rgba(255,255,255,0.45),
+      inset 0 -1px 1px rgba(255,255,255,0.12);
+  }
+
+  /* bottom bar shows only the page links */
+  .logo,
+  .menu-toggle,
+  .nav-cta { display: none; }
+
+  .nav-links {
+    position: static;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .nav-links li {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    border: 0;
+  }
+
+  .nav-links li + li { border-top: 0; }
+
+  .nav-links a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 9px 2px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+    color: rgba(255,255,255,0.85);
+    text-shadow: none;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .nav-links a > i {
+    display: block;
+    font-size: 19px;
+    margin: 0;
+    color: inherit;
+    transform: none;
+  }
+
+  .nav-links a::after,
+  .nav-links a.active::after { display: none; }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--orange);
+    text-shadow: none;
+    background: rgba(255, 107, 0, 0.18);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.25);
+  }
+
+  .desktop-only { display: none; }
+}
+
+@media (max-width: 380px) {
+  .navbar,
+  .header.scrolled .navbar { padding: 6px; border-radius: 24px; }
+  .nav-links a { font-size: 10px; padding: 8px 0; }
+  .nav-links a > i { font-size: 17px; }
+}
+
+/* PHONE / TABLET: no top bar, so the page starts higher */
+@media (max-width: 850px) {
+  html { scroll-padding-top: 24px; }
+  .page-hero { padding-top: 50px; }
+}
+
   </style>
 </head>
 
@@ -2353,11 +2497,11 @@ footer {
       </button>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html#home">Home</a></li>
-        <li><a href="service.html">Services</a></li>
-        <li><a href="Portfolio.html" class="active">Projects</a></li>
-        <li><a href="index.html#approach">Our Approach</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="index.html#home"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+        <li><a href="service.html"><i class="fa-solid fa-layer-group"></i><span>Services</span></a></li>
+        <li><a href="Portfolio.html" class="active" aria-current="page"><i class="fa-solid fa-folder-open"></i><span>Projects</span></a></li>
+        <li><a href="index.html#approach"><i class="fa-solid fa-compass"></i><span><span class="desktop-only">Our </span>Approach</span></a></li>
+        <li><a href="contact.html"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
       </ul>
 
       <a href="contact.html" class="nav-cta">
@@ -2625,7 +2769,7 @@ footer {
           <a href="https://www.instagram.com/divinedevelopersoff/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
           <a href="https://www.linkedin.com/company/divinedevs/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
           <a href="https://wa.me/919499943075" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-          <a href="https://www.facebook.com/divinedevelopers" aria-label="GitHub"><i class="fa-brands fa-facebook"></i></a>
+          <a href="https://www.facebook.com/divinedevelopers" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
         </div>
 
       </div>
@@ -2635,7 +2779,7 @@ footer {
         <h3>Quick Links</h3>
         <a href="index.html#home">Home</a>
         <a href="about.html">About</a>
-        <a href="index.html#services">Services</a>
+        <a href="service.html">Services</a>
         <a href="Portfolio.html">Projects</a>
         <a href="contact.html">Contact</a>
       </div>
